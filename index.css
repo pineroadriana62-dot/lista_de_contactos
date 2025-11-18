@@ -1,0 +1,214 @@
+:root {
+    /* Colores base para el Modo Claro (por defecto) */
+    --color-fondo: #f5f5f5;
+    --color-contenedor: #ffffff;
+    --color-texto-principal: #333333;
+    --color-borde-principal: #e0e0e0; 
+    --color-borde-input: #cccccc;
+    --color-input-fondo: #ffffff;
+    --color-input-texto: #333333;
+    --color-input-texto-relleno: #333333;
+    --color-boton-fondo: #4CAF50; 
+    --color-boton-texto: #ffffff;
+    --color-icono: #666666;
+    --color-error: #cc0000; 
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Colores para Modo Oscuro */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-fondo: #1e1e1e;
+        --color-contenedor: #252526;
+        --color-texto-principal: #d4d4d4;
+        --color-borde-principal: #3a3a3a; 
+        --color-borde-input: #444444;
+        --color-input-fondo: #3c3c3c;
+        --color-input-texto: #d4d4d4;
+        --color-input-texto-relleno: #d4d4d4;
+        --color-boton-fondo: #388e3c; 
+        --color-boton-texto: #ffffff;
+        --color-icono: #aaaaaa;
+        --color-error: #ff6a6a; 
+    }
+}
+
+/* 1. Centrado y Barras Fijas */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex; 
+    justify-content: center; 
+    align-items: flex-start; 
+    background-color: var(--color-fondo);
+    font-family: 'Libre Baskerville', serif;
+    color: var(--color-texto-principal);
+    box-sizing: border-box;
+    padding: 20px;
+    overflow-y: auto; 
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+main {
+    width: 100%;
+    max-width: 500px;
+    background-color: var(--color-contenedor);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+    overflow: visible; 
+    transition: background-color 0.5s ease, box-shadow 0.5s ease;
+    border: 1px solid var(--color-borde-principal); 
+    
+    /* Mantenemos el padding horizontal para separar el contenido de los lados */
+    padding: 0 30px; 
+}
+
+
+/* Contenedor del formulario superior que será fijo */
+#fixed-form-area {
+    background-color: var(--color-contenedor);
+    /* El padding vertical ya era de 30px. No se necesita padding horizontal aquí si el main ya lo tiene. */
+    padding: 30px 0; 
+    position: sticky; 
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid var(--color-borde-input);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); 
+}
+
+/* Contenedor de la lista de contactos que será scrolleable */
+#lista-contactos-wrapper {
+    /* Mantenemos el padding vertical, el horizontal ya lo da el main */
+    padding: 25px 0;
+    padding-top: 10px; 
+}
+
+
+/* 2. Estilos de Títulos y Etiquetas */
+#title {
+    font-size: 1.8em;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 25px;
+    color: var(--color-texto-principal);
+    /* MODIFICADO: Añadido margin-top para separar el título del borde superior del fixed-form-area */
+    /* Como el padding del fixed-form-area ya es 30px, el título ya está separado. No se requiere margin-top adicional aquí. */
+}
+
+#name, #number {
+    font-size: 1em;
+    font-weight: 400; 
+    margin-bottom: 5px;
+    color: var(--color-texto-principal);
+}
+
+/* 3. Estilos de Inputs y Error (Formulario de Creación) */
+#input-name, #input-number {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--color-borde-input);
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 1em;
+    background-color: var(--color-input-fondo);
+    color: var(--color-input-texto);
+}
+
+/* Mostrar el mensaje de error en rojo */
+.text-vsc-error {
+    display: block; 
+    color: var(--color-error);
+    font-size: 0.9em;
+    margin-top: 5px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+#input-name {
+    margin-bottom: 0; 
+}
+
+/* 4. Estilos del Botón Verde */
+#btn-crear {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--color-boton-fondo); 
+    color: var(--color-boton-texto);
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1em;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 20px;
+    margin-bottom: 0; 
+    transition: background-color 0.3s ease;
+}
+
+#btn-crear:hover {
+    background-color: #43A047; 
+}
+
+/* 5. Estilos de la Lista de Contactos */
+#lista-contactos {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; 
+}
+
+.contacto {
+    display: flex;
+    align-items: center; 
+    border: 1px solid var(--color-borde-input);
+    border-radius: 4px;
+    padding: 6px; 
+    gap: 6px; 
+}
+
+/* MODIFICADO: Separar la última casilla de contacto del borde inferior */
+.contacto:last-child {
+    margin-bottom: 20px; 
+}
+
+/* Contenedor que agrupa Nombre y Número */
+.contact-data-wrapper {
+    display: flex;
+    flex-direction: column; 
+    flex-grow: 1; 
+    gap: 6px; 
+}
+
+.contact-name, .phone-number {
+    width: 100%; 
+    padding: 6px; 
+    border: 1px solid var(--color-borde-input);
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 0.9em; 
+    background-color: var(--color-input-fondo);
+    color: var(--color-input-texto-relleno);
+    margin: 0; 
+}
+
+/* 6. Estilos de Iconos (SVG) */
+.icon-group {
+    display: flex;
+    align-self: center; 
+    gap: 5px; 
+}
+
+.icon-group svg {
+    color: var(--color-icono);
+    cursor: pointer;
+    /* Iconos más grandes */
+    width: 24px; 
+    height: 24px; 
+    padding: 4px; 
+    transition: color 0.2s ease;
+}
+
+.icon-group svg:hover {
+    color: var(--color-texto-principal); 
+}
